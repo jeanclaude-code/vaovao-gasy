@@ -1,0 +1,38 @@
+
+name: Build VAOVAO GASY APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Maka ny tetikasa
+        uses: actions/checkout@v4
+
+      - name: Mametraka Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Mametraka Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Mamoaka ny rakitra ZIP
+        run: unzip -o VAOVAO_GASY_android_source.zip
+
+      - name: Manamboatra APK
+        run: gradle -p vaovao-gasy assembleDebug
+
+      - name: Mitahiry APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VAOVAO-GASY-APK
+          path: vaovao-gasy/app/build/outputs/apk/debug/app-debug.apk
